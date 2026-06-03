@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>cosmogenesis</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <!-- 個人情報を一切含まない、世界基準のゲームSEO設定（Head） -->
+<meta name="description" content="ビッグバンから太陽系完成までを追体験！地学・天文学を遊びながら学べる、ド派手な宇宙創生インクリメンタル（放置）ゲーム。Canvasによる美しい二重公転ビジュアルとシンセサイザー音響を搭載！">
+<meta name="keywords" content="COSMOGENESIS,宇宙創生,放置ゲーム,インクリメンタルゲーム,太陽系,天文学,地学,シミュレーター,無料ゲーム,サイエンスゲーム">
+
+<!-- SNS（XやLINEなど）でURLを貼ったときに、綺麗なカード形式で広がるための設定（OGP） -->
+<meta property="og:title" content="COSMOGENESIS - 宇宙創生インクリメンタルゲーム">
+<meta property="og:description" content="キミの手で太陽系を創り出せ！子供から専門家まで楽しめる、ガチ天文学・地学シミュレーター。">
+<meta property="og:type" content="website">
+
+<div class="game-wrapper">
+    <!-- 左：メインシミュレータ画面 -->
+    <div class="main-column">
+        <div class="header-panel">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <!-- 純粋なゲームタイトルのみを検索エンジンに認識させる -->
+                <h1>COSMOGENESIS // ADVANCED_PHYSICS</h1>
+                <button class="sys-btn" id="open-manual-btn" onclick="toggleManual(true)" style="color: var(--accent-cyan); font-size: 11px; font-weight: bold; border: 1px solid var(--accent-cyan); padding: 4px 8px; border-radius: 4px; text-decoration: none; cursor: pointer;">📊 SYSTEM_MANUAL</button>
+            </div>
+            <div class="subtitle" id="era-display">宇宙の年代: ビッグバン直後 (インフレーション期)</div>
+        </div>
+
+        <!-- 統計・物理パラメータ表示 -->
+        <div class="stats-row">
+            <div class="stat-box">
+                <div class="val" id="mass-display">0.0 kg</div>
+                <div class="lbl">総星間質量 (バリオン/重元素)</div>
+            </div>
+            <div class="stat-box" style="text-align: center;">
+                <div class="val" id="fusion-mode">プラズマ</div>
+                <div class="lbl">核融合・物理モード</div>
+            </div>
+            <div class="stat-box" style="text-align: right;">
+                <div class="val" id="gps-display">+0.0/s</div>
+                <div class="lbl">重力集積レート</div>
+            </div>
+        </div>
+
+        <!-- 宇宙のリアルタイム・オービットスクリーン -->
+        <div class="view-panel" id="view-panel">
+            <canvas id="space-canvas"></canvas>
+            <div class="visual-overlay" id="visual-overlay">READY TO BIG BANG</div>
+            
+            <!-- 具体的な説明が入る右上メニュー -->
+            <div class="manual-modal" id="manual-modal" style="display: none;">
+                <div class="manual-content">
+                    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--accent-cyan); padding-bottom: 5px; margin-bottom: 10px;">
+                        <span style="color: var(--accent-cyan); font-weight: bold; font-size: 12px;">【宇宙創生シミュレーター取扱説明書】</span>
+                        <button id="close-manual-btn" onclick="toggleManual(false)" style="background: none; border: none; color: #ff0055; cursor: pointer; font-weight: bold;">[X] CLOSE</button>
+                    </div>
+                    <div class="manual-scroll">
+                        <h3>🪐 ゲームの概要（子供向け解説）</h3>
+                        <p>このゲームは、何もない宇宙にキミの手で「太陽系」を作り出すゲームだ！ボタンをたくさん叩いて星の材料（ちりやガス）を集めよう。材料がたまると、まずは真ん中に大きな太陽が生まれ、そのあと水星・金星・地球…と順番に星が集まって勝手に回り始めるぞ！全部の星を集めて、地球に人類を誕生させよう！</p>
+                        
+                        <h3>🔬 天体物理・地学干渉仕様（大人向け専門解説）</h3>
+                        <h4>1. コア・アクリューション（核集積論）の再現</h4>
+                        <p>ゲーム内での惑星誕生は、原始太陽系星雲内で塵や微惑星が衝突を繰り返し、重力で周りのガスを急激に引き寄せる固体惑星・ガス惑星のリアルな形成プロセスに基づいています。</p>
+                        <h4>2. 星の質量による核融合モードの変遷</h4>
+                        <p>宇宙の周回（超新星爆発）を繰り返して質量プールが跳ね上がると、恒星内部の物理演算が『p-pチェイン（陽子-陽子連鎖反応）』から、より高温高圧な『CNOサイクル（炭素・窒素・酸素を触媒とする核融合）』へと自動で切り替わります。専門家はパラメータの変化に注目してください。</p>
+                        <h4>3. 元素のライフサイクルとrプロセス</h4>
+                        <p>質量が15,000kgに達した恒星のコアでは鉄（Fe）が合成され、自重を支えきれずに重力崩壊（超新星爆発）を起こします。このリセットによって宇宙空間に鉄より重い元素が還流（rプロセス元素合成）され、次世代の天体形成スピード（バフ倍率）が恒久的にブーストされます。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- アクションエリア -->
+        <div class="bottom-actions">
+            <button class="control-btn" id="click-btn">🌟 量子ゆらぎを誘発（手動で微惑星を衝突させる）</button>
+            <button class="control-btn special-btn" id="evolve-btn" style="display: none;"></button>
+        </div>
+
+        <div class="log-panel" id="log-container">
+            <div class="log-entry">【システム】超精密時空シミュレータ起動。素粒子結合の観測を開始します。</div>
+        </div>
+    </div>
+
+    <!-- 右：サイエンス・アップグレード ＆ 太陽系図鑑 -->
+    <div class="sidebar-column">
+        <div class="sidebar-title">🔬 天体物理・地学干渉ユニット</div>
+        <div class="upgrade-grid">
+            <button class="item-btn" id="upgrade-grav">
+                <span class="item-title">密度揺らぎ（Jeans Instability）の強化</span>
+                <span class="item-desc">ガスの熱圧力を重力が上回り、自己崩壊を加速（+0.5 kg/s）</span>
+                <span class="item-cost" id="cost-grav">15 kg</span>
+            </button>
+
+            <button class="item-btn" id="upgrade-dm">
+                <span class="item-title">暗黒物質のハロー</span>
+                <span class="item-desc">銀河系の骨組みとなる目に見えない質量で重力ブースト（+3.0 kg/s）</span>
+                <span class="item-cost" id="cost-dm">100 kg</span>
+            </button>
+
+            <button class="item-btn" id="upgrade-nebula">
+                <span class="item-title">原始太陽系星雲（Solar Nebula）の形成</span>
+                <span class="item-desc">回転するガスと塵の円盤を形成し、中心へ物質を猛烈に流し込む（+25.0 kg/s）</span>
+                <span class="item-cost" id="cost-nebula">1000 kg</span>
+            </button>
+        </div>
+        
+        <!-- 太陽系創生図鑑 -->
+        <div class="sidebar-title" style="margin-top: 12px;">🪐 太陽系創生アーカイブ (達成度: <span id="system-progress">0</span>%)</div>
+        <div class="catalog-panel" id="catalog-container">
+            <!-- JSで動的生成 -->
+        </div>
+        
+        <div style="font-size:10px; color:#4a5568; margin-top:5px; text-align:right;" id="mult-display">重元素触媒（星の世代効果）: 1.0x</div>
+        <button class="sys-btn" id="reset-data-btn">時空の特異点リセット</button>
+    </div>
+</div>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>
